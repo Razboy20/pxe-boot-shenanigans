@@ -10,7 +10,7 @@
     (modulesPath + "/installer/netboot/netboot-minimal.nix")
   ];
 
-  networking.useDHCP = true;
+  networking.useDHCP = lib.mkForce true;
 
   services.openssh = {
     enable = true;
@@ -27,7 +27,7 @@
 
   environment.systemPackages = with pkgs; [
     vim
-    hx
+    helix
     tmux
     git
     lsof
